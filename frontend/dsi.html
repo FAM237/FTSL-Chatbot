@@ -1,0 +1,611 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First Trust Savings & Loan S.A. - Espace DSI & Supervision Technique</title>
+  <link rel="icon" type="image" href="logo-2.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <!-- Icônes Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- 1. Top Institutional Banner -->
+  <div class="top-banner" style="background: #0f172a; border-bottom: 2px solid var(--purple-700);">
+    <div class="top-banner-left">
+      <span class="admin-banner-brand">
+        <i data-lucide="shield-alert" class="icon-sm" style="color: #c084fc;"></i>
+        <strong>First Trust Savings & Loan S.A.</strong>
+      </span>
+      <span class="cobac-badge" style="background: var(--purple-900); color: #e9d5ff; border: 1px solid #7e22ce;">
+        • Direction des Systèmes d'Information & Supervision Globale
+      </span>
+    </div>
+    <div class="top-banner-right" id="header-user-info">
+      <!-- Injected by auth.js -->
+    </div>
+  </div>
+
+  <!-- 2. Main Navigation Bar -->
+  <header class="main-header">
+    <div class="header-container">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" title="First Trust Savings & Loan">
+        <img src="logo-2.png" alt="FIRST TRUST" class="brand-logo-img" onerror="this.onerror=null; this.src='frontend/assets/logo.svg';" />
+      </a>
+
+      <!-- Navigation Tabs (Populated dynamically by auth.js based on role) -->
+      <nav class="nav-tabs" id="main-nav-tabs">
+        <a href="index.html" class="tab-btn">
+          <i data-lucide="message-square" class="icon-sm"></i>
+          <span>Guichet Service Client</span>
+        </a>
+        <a href="admin.html" class="tab-btn">
+          <i data-lucide="headphones" class="icon-sm"></i>
+          <span>Espace Conseillers (Live Chat)</span>
+        </a>
+        <a href="adminD.html" class="tab-btn">
+          <i data-lucide="layout-dashboard" class="icon-sm"></i>
+          <span>Espace Direction Marketing</span>
+        </a>
+        <a href="dsi.html" class="tab-btn active" style="background: var(--purple-700); color: #ffffff;">
+          <i data-lucide="wrench" class="icon-sm"></i>
+          <span>Console Service DSI (Actif)</span>
+        </a>
+      </nav>
+
+      <!-- Right Action Status -->
+      <div class="header-actions">
+        <!-- <span class="badge" style="background: #faf5ff; color: var(--purple-700); border: 1px solid #d8b4fe; font-weight: 700; padding: 6px 12px;"> -->
+          <!-- <i data-lucide="cpu" class="icon-xs"></i> -->
+          <!-- <span style="margin-left: 4px;">Core Banking & Serveurs : 100% UP</span> -->
+        <!-- </span> -->
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 3. Main DSI Content -->
+  <main class="main-content">
+    
+    <!-- Executive Hero Header Card for DSI -->
+    <div class="exec-hero-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 60%, #0022cc 100%);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <div class="exec-hero-badge" style="background: rgba(192, 132, 252, 0.2); border-color: rgba(192, 132, 252, 0.4);">
+            <i data-lucide="server" class="icon-xs"></i>
+            <span>Supervision Centrale DSI & Support Digital Intégré</span>
+          </div>
+          <h2 class="exec-hero-title" id="dsi-welcome-name">
+            Espace Supervision Technique & Systèmes DSI
+          </h2>
+          <p class="exec-hero-subtitle">
+            Surveillance du Core Banking, plateforme First Trust Online, base de connaissances NLP et support inter-services.
+          </p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-director-report" style="background: #ffffff; color: var(--purple-700); font-weight: 800; border: none; box-shadow: var(--shadow-sm);">
+            <i data-lucide="file-text" class="icon-xs"></i>
+            <span>Export Rapport d'Activité Global</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Quick Tabs / Switcher -->
+    <div class="section-tabs-bar">
+      <button type="button" class="section-tab-item active tab-purple" data-target="section-direction-mkt">
+        <i data-lucide="layout-dashboard" class="icon-xs"></i>
+        <span>1. Vue Direction & Pilotage Commercial (AdminD)</span>
+      </button>
+      <button type="button" class="section-tab-item" data-target="section-technical-takeover">
+        <i data-lucide="wrench" class="icon-xs"></i>
+        <span>2. Diagnostic DSI & Échanges MKT</span>
+      </button>
+      <button type="button" class="section-tab-item" data-target="section-incidents-table">
+        <i data-lucide="alert-triangle" class="icon-xs"></i>
+        <span>3. Incidents Digitaux & Systèmes</span>
+      </button>
+      <button type="button" class="section-tab-item" data-target="section-faq-nlp">
+        <i data-lucide="database" class="icon-xs"></i>
+        <span>4. Base FAQ & Règles NLP</span>
+      </button>
+      <button type="button" class="section-tab-item" data-target="section-gab-audit">
+        <i data-lucide="lock" class="icon-xs"></i>
+        <span>5. Agences & Audit Sécurité</span>
+      </button>
+      <button type="button" class="section-tab-item" data-target="section-users-management">
+        <i data-lucide="users" class="icon-xs"></i>
+        <span>6. Utilisateurs & Rôles (RBAC)</span>
+      </button>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 1: VUE DIRECTION & PILOTAGE COMMERCIAL
+         ==================================================================== -->
+    <div id="section-direction-mkt" class="dsi-section-block">
+      
+      <!-- Executive KPI Metric Cards -->
+      <div class="grid-4" style="margin-bottom: 24px;">
+        <div class="kpi-card kpi-card-primary">
+          <div class="kpi-card-header">
+            <span class="kpi-label">Taux de Résolution</span>
+            <i data-lucide="check-circle-2" class="icon-md" style="color: #10b981;"></i>
+          </div>
+          <div class="kpi-value" style="color: var(--primary-dark);" id="dir-stat-resolution">95.2%</div>
+          <div class="kpi-subtext" style="color: #166534;">+2.8% vs mois précédent</div>
+        </div>
+
+        <div class="kpi-card kpi-card-warning">
+          <div class="kpi-card-header">
+            <span class="kpi-label">Volume de Demandes</span>
+            <i data-lucide="message-square" class="icon-md" style="color: var(--accent-dark);"></i>
+          </div>
+          <div class="kpi-value" style="color: var(--accent-dark);" id="dir-stat-volume">1,248</div>
+          <div class="kpi-subtext" style="color: var(--slate-600);">Échanges traités par le Bot & Agents</div>
+        </div>
+
+        <div class="kpi-card kpi-card-purple">
+          <div class="kpi-card-header">
+            <span class="kpi-label">Précision NLP Bot</span>
+            <i data-lucide="sparkles" class="icon-md" style="color: var(--purple-700);"></i>
+          </div>
+          <div class="kpi-value" style="color: var(--purple-700);" id="dir-stat-nlp">92.4%</div>
+          <div class="kpi-subtext" style="color: var(--purple-700);">Taux de confiance moyen</div>
+        </div>
+
+        <div class="kpi-card kpi-card-success">
+          <div class="kpi-card-header">
+            <span class="kpi-label">Conformité COBAC</span>
+            <i data-lucide="shield-check" class="icon-md" style="color: #16a34a;"></i>
+          </div>
+          <div class="kpi-value" style="color: #15803d;" id="dir-stat-conformite">100%</div>
+          <div class="kpi-subtext" style="color: #166534;">Audits de sécurité validés</div>
+        </div>
+      </div>
+
+      <!-- Strategic Escalations & Complaints Supervision -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+          <div class="card-title" style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="shield-alert" class="icon-md" style="color: var(--primary);"></i>
+              <span>Supervision Direction des Réclamations & Demandes Clients</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <select id="dir-filter-status" class="form-select admin-filter" aria-label="Filtrer par statut">
+                <option value="all">Tous les statuts</option>
+                <option value="Nouveau">Nouveau</option>
+                <option value="En cours">En cours</option>
+                <option value="Transféré DSI">Transféré DSI</option>
+                <option value="Résolu">Résolu</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Réf Ticket</th>
+                <th>Client</th>
+                <th>Produit / Objet</th>
+                <th>Conseiller Assigné</th>
+                <th>Statut</th>
+                <th>Date Dépôt</th>
+                <th>Décision Direction</th>
+              </tr>
+            </thead>
+            <tbody id="dir-tickets-tbody">
+              <!-- Injected by dsi.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DSI Strategic Liaison & Major Incidents -->
+      <div class="card" style="border-left: 4px solid var(--purple-700); margin-bottom: 24px;">
+        <div class="card-header">
+          <div class="card-title">
+            <i data-lucide="arrow-left-right" class="icon-md" style="color: var(--purple-700);"></i>
+            <span>Liaison Stratégique Direction Marketing ⇄ Service DSI</span>
+          </div>
+          <span class="badge" style="background: var(--purple-50); color: var(--purple-700); font-weight: 700;">Canal Haute Priorité</span>
+        </div>
+        <p style="font-size: 12.5px; color: var(--slate-600); margin-bottom: 14px;">
+          Suivi des incidents digitaux majeurs transmis au <strong>Département DSI (Dr. Mbarga / Ing. Talla)</strong> ayant un impact sur la plateforme First Trust Online.
+        </p>
+        <div id="dir-interservice-list">
+          <!-- Injected by dsi.js -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ====================================================================
+         SECTION 2: PRISE EN MAIN DIAGNOSTIC DSI & FIL D'ÉCHANGES
+         ==================================================================== -->
+    <div id="section-technical-takeover" class="dsi-section-block">
+      <div class="grid-dsi-top">
+        
+        <!-- DSI Takeover & Diagnostic Form -->
+        <div class="card" style="border-left: 4px solid var(--purple-700);">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="wrench" class="icon-md" style="color: var(--purple-700);"></i>
+              <span>Prise en Main & Diagnostic DSI</span>
+            </div>
+          </div>
+          <p style="font-size: 12.5px; color: var(--slate-600); margin-bottom: 14px;">
+            Sélectionnez un incident escaladé pour saisir le diagnostic technique et transmettre vos directives aux conseillers.
+          </p>
+
+          <form id="form-dsi-takeover">
+            <div class="form-group">
+              <label class="form-label" for="dsi-select-ticket">Incident ou Ticket à traiter</label>
+              <select id="dsi-select-ticket" class="form-select">
+                <!-- Populated by dsi.js -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dsi-input-diag">Diagnostic technique DSI / Digital</label>
+              <textarea id="dsi-input-diag" class="form-textarea" rows="3" placeholder="Ex: Accès First Trust Online déverrouillé après contrôle de sécurité. Mot de passe temporaire transmis par SMS." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dsi-input-consigne">Consigne pour les Conseillers (Retour Client)</label>
+              <input type="text" id="dsi-input-consigne" class="form-input" placeholder="Ex: Inviter le client à se reconnecter et à personnaliser son mot de passe secret..." required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; background-color: var(--purple-700); border-color: var(--purple-700);">
+              <i data-lucide="send" class="icon-sm"></i>
+              <span>Transmettre la Solution à l'Espace MKT</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Interservice Discussion Thread -->
+        <div class="card" style="display: flex; flex-direction: column;">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="arrow-left-right" class="icon-md" style="color: var(--purple-700);"></i>
+              <span>Fil d'Échanges Inter-Services (DSI ⇄ Marketing)</span>
+            </div>
+          </div>
+          <p style="font-size: 12.5px; color: var(--slate-600); margin-bottom: 10px;">
+            Historique des diagnostics techniques envoyés au Marketing et état de la communication au client.
+          </p>
+          <div class="interservice-thread" id="dsi-interservice-thread" style="flex: 1; max-height: 330px;">
+            <!-- Injected by dsi.js -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 3: SUPERVISION DES INCIDENTS DIGITAUX & SYSTÈME
+         ==================================================================== -->
+    <div id="section-incidents-table" class="dsi-section-block">
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+          <div class="card-title">
+            <i data-lucide="alert-triangle" class="icon-md" style="color: var(--danger);"></i>
+            <span>Supervision des Incidents Digitaux & Systèmes</span>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Réf Incident</th>
+                <th>Client Déclarant</th>
+                <th>Urgence</th>
+                <th>Objet Incident</th>
+                <th>Description Technique</th>
+                <th>Statut</th>
+                <th>Actions DSI</th>
+              </tr>
+            </thead>
+            <tbody id="dsi-incidents-tbody">
+              <!-- Injected by dsi.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 4: BASE DE CONNAISSANCES (FAQ & NLP)
+         ==================================================================== -->
+    <div id="section-faq-nlp" class="dsi-section-block">
+      <div class="grid-dsi-faq">
+        
+        <!-- Add FAQ Form -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="plus-circle" class="icon-md" style="color: var(--primary);"></i>
+              <span>Ajouter une Règle FAQ / NLP</span>
+            </div>
+          </div>
+          <form id="form-add-faq">
+            <div class="form-group">
+              <label class="form-label" for="faq-category">Catégorie bancaire</label>
+              <select id="faq-category" class="form-select">
+                <option value="Épargne & Placements">Épargne & Placements</option>
+                <option value="Crédits & Financements">Crédits & Financements</option>
+                <option value="Transferts d'argent">Transferts d'argent (WU, Ria, OM/MoMo)</option>
+                <option value="Services Digitaux">First Trust Online & Application</option>
+                <option value="Agences & Horaires">Agences & Horaires</option>
+                <option value="Support Technique & DSI">Support Technique & DSI</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="faq-question">Question type</label>
+              <input type="text" id="faq-question" class="form-input" placeholder="Ex: Comment réinitialiser mon mot de passe en ligne ?" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="faq-reponse">Réponse certifiée First Trust</label>
+              <textarea id="faq-reponse" class="form-textarea" rows="3" placeholder="Formulez la réponse officielle..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="faq-keywords">Mots-clés NLP (séparés par virgules)</label>
+              <input type="text" id="faq-keywords" class="form-input" placeholder="mot de passe, oublie, reinitialisation, connexion, bloqué" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              <i data-lucide="save" class="icon-sm"></i>
+              <span>Enregistrer dans la Base NLP</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- FAQ Table -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="database" class="icon-md" style="color: var(--primary);"></i>
+              <span>Catalogue de la Base de Connaissances (FAQ)</span>
+            </div>
+          </div>
+          <div class="table-container" style="max-height: 380px; overflow-y: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Catégorie</th>
+                  <th>Question</th>
+                  <th>Réponse (Extrait)</th>
+                  <th>Mots-Clés NLP</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dsi-faq-tbody">
+                <!-- Injected by dsi.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 5: AGENCES & JOURNAL D'AUDIT SÉCURITÉ
+         ==================================================================== -->
+    <div id="section-gab-audit" class="dsi-section-block">
+      <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
+        
+        <!-- Agences Management -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="map-pin" class="icon-md" style="color: var(--primary);"></i>
+              <span>Supervision du Réseau d'Agences & Guichets</span>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Agence</th>
+                  <th>Ville</th>
+                  <th>Adresse</th>
+                  <th>Services Actifs</th>
+                  <th>Action DSI</th>
+                </tr>
+              </thead>
+              <tbody id="dsi-gab-tbody">
+                <!-- Injected by dsi.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Audit Trail -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="lock" class="icon-md" style="color: var(--primary);"></i>
+              <span>Journal d'Audit & Traçabilité Sécurité</span>
+            </div>
+          </div>
+          <div class="table-container" style="max-height: 280px; overflow-y: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Horodatage</th>
+                  <th>Auteur</th>
+                  <th>Action</th>
+                  <th>Détails</th>
+                  <th>Type</th>
+                </tr>
+              </thead>
+              <tbody id="dsi-audit-tbody">
+                <!-- Injected by dsi.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 6: GESTION DES UTILISATEURS & ATTRIBUTION DES RÔLES
+         ==================================================================== -->
+    <div id="section-users-management" class="dsi-section-block">
+      <div class="card" style="border-left: 4px solid var(--purple-700); margin-bottom: 24px;">
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="shield-check" class="icon-md" style="color: var(--purple-700);"></i>
+            <span>Attribution des Rôles & Gestion des Collaborateurs (RBAC)</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-add-user" style="background: var(--purple-700); border-color: var(--purple-700);">
+            <i data-lucide="user-plus" class="icon-xs"></i>
+            <span>+ Ajouter un Collaborateur</span>
+          </button>
+        </div>
+        <p style="font-size: 13px; color: var(--slate-600); margin-bottom: 16px;">
+          En tant qu'administrateur ou super-administrateur, vous pouvez inscrire de nouveaux collaborateurs (Direction Marketing, Conseillers Relation Clientèle, Équipe DSI, Auditeurs COBAC) et modifier leurs privilèges d'accès en direct.
+        </p>
+
+        <!-- Formulaire d'ajout d'utilisateur (repliable/dépliable) -->
+        <div id="container-add-user-form" class="card" style="background: #faf5ff; border: 1px solid #e9d5ff; margin-bottom: 20px; display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h4 style="margin: 0; color: #581c87; font-size: 15px; display: flex; align-items: center; gap: 6px;">
+              <i data-lucide="user-check" class="icon-sm" style="color: var(--purple-700);"></i>
+              Nouveau Collaborateur & Attribution du Rôle
+            </h4>
+            <button type="button" id="btn-close-add-user-form" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 12px;">&times; Fermer</button>
+          </div>
+          
+          <form id="form-add-user">
+            <div class="grid-3" style="margin-bottom: 12px;">
+              <div class="form-group">
+                <label class="form-label" for="new-user-prenom">Prénom *</label>
+                <input type="text" id="new-user-prenom" class="form-input" placeholder="Ex: Jean-Paul" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-user-nom">Nom de famille *</label>
+                <input type="text" id="new-user-nom" class="form-input" placeholder="Ex: Kamga" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-user-role">Rôle à attribuer *</label>
+                <select id="new-user-role" class="form-select" required>
+                  <option value="agent_mkt">Conseiller Relation Client (Marketing)</option>
+                  <option value="directeur_mkt">Directeur Marketing (Admin Commercial)</option>
+                  <option value="admin_dsi">Administrateur DSI & Monétique</option>
+                  <option value="super_admin_dsi">Super Administrateur DSI (Accès Total)</option>
+                  <option value="auditeur_cobac">Auditeur Interne & Conformité COBAC</option>
+                  <option value="client">Client Particulier</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 12px;">
+              <div class="form-group">
+                <label class="form-label" for="new-user-matricule">Matricule (optionnel, auto-généré si vide)</label>
+                <input type="text" id="new-user-matricule" class="form-input" placeholder="Ex: MKT-9912 ou DSI-2024-15">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-user-email">Email Professionnel</label>
+                <input type="email" id="new-user-email" class="form-input" placeholder="Ex: jp.kamga@firsttrust-sa.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-user-tel">Téléphone</label>
+                <input type="tel" id="new-user-tel" class="form-input" placeholder="Ex: +237 699 12 34 56" value="+237 699 ">
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 16px;">
+              <div class="form-group">
+                <label class="form-label" for="new-user-dep">Département</label>
+                <input type="text" id="new-user-dep" class="form-input" placeholder="Ex: Relation Clientèle / DSI" value="Relation Clientèle">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-user-fonction">Fonction / Titre</label>
+                <input type="text" id="new-user-fonction" class="form-input" placeholder="Ex: Conseiller Commercial" value="Conseiller Clientèle">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-user-agence">Agence de Rattachement</label>
+                <select id="new-user-agence" class="form-select">
+                  <option value="Agence Siège Social Akwa">Agence Siège Social Akwa (Douala)</option>
+                  <option value="Agence Yaoundé Bastos">Agence Yaoundé Bastos</option>
+                  <option value="Agence Douala Bonanjo">Agence Douala Bonanjo</option>
+                  <option value="Agence Yaoundé Avenue Kennedy">Agence Yaoundé Avenue Kennedy</option>
+                  <option value="Agence Bafoussam Centre">Agence Bafoussam Centre</option>
+                  <option value="Agence Bamenda Commercial">Agence Bamenda Commercial</option>
+                  <option value="Agence Garoua Plateau">Agence Garoua Plateau</option>
+                  <option value="Direction Générale & DSI">Direction Générale & DSI</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+              <button type="button" id="btn-cancel-add-user" class="btn btn-secondary">Annuler</button>
+              <button type="submit" class="btn btn-primary" style="background: var(--purple-700); border-color: var(--purple-700);">
+                <i data-lucide="check" class="icon-xs"></i>
+                <span>Enregistrer & Attribuer le Rôle</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Filtres et Recherche Collaborateurs -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+          <div style="display: flex; gap: 8px; align-items: center; flex: 1; max-width: 400px;">
+            <input type="text" id="search-users-input" class="form-input" placeholder="Rechercher par nom, matricule ou email...">
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <label for="filter-user-role" style="font-size: 13px; font-weight: 600; color: var(--slate-700);">Filtrer par Rôle :</label>
+            <select id="filter-user-role" class="form-select" style="width: auto;">
+              <option value="all">Tous les rôles</option>
+              <option value="super_admin_dsi">Super Admin DSI</option>
+              <option value="admin_dsi">Admin DSI & Support</option>
+              <option value="directeur_mkt">Directeur Marketing</option>
+              <option value="agent_mkt">Conseillers Clientèle</option>
+              <option value="auditeur_cobac">Auditeurs COBAC</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tableau des Utilisateurs & Attribution Interactive de Rôle -->
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Collaborateur / Matricule</th>
+                <th>Contact & Agence</th>
+                <th>Département & Fonction</th>
+                <th>Rôle Actuel & Attribution Directe</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dsi-users-tbody">
+              <!-- Injected dynamically by dsi.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 4. Footer -->
+  <footer class="main-footer">
+    <p>
+      <strong>First Trust Savings & Loan S.A.</strong> &bull; Direction des Systèmes d'Information & Direction Marketing &bull; BP 1530 Douala, Cameroun.
+    </p>
+    <p class="admin-footer-meta">
+      Navigation interne : <a href="index.html" class="admin-footer-link">Service Client</a> | <a href="admin.html" class="admin-footer-link">Espace Conseillers</a> | <a href="adminD.html" class="admin-footer-link">Espace Direction Marketing</a>
+    </p>
+  </footer>
+
+  <script type="module" src="js/dsi.js"></script>
+</body>
+</html>

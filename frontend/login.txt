@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion Professionnelle - First Trust Savings & Loan S.A.</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <style>
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0a258c 100%);
+      color: #ffffff;
+    }
+
+    .login-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+    }
+
+    .login-card {
+      background: #ffffff;
+      color: var(--slate-900);
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 520px;
+      overflow: hidden;
+      animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .login-card-header {
+      background: linear-gradient(135deg, #001f99 0%, #0022cc 60%, #0033cc 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .login-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: min(90%, 360px);
+      min-height: 70px;
+      margin-bottom: 18px;
+      padding: 12px 20px;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-brand-mark svg {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+    }
+
+    .login-card-body {
+      padding: 28px 26px;
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 12px 10px;
+      }
+      .login-card {
+        border-radius: 14px;
+      }
+      .login-card-header {
+        padding: 20px 16px;
+      }
+      .login-card-body {
+        padding: 20px 16px;
+      }
+      .demo-role-card {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+    }
+
+    .demo-role-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .demo-role-card:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 34, 204, 0.08);
+    }
+    .demo-role-card.selected {
+      background: #eff6ff;
+      border-color: #0022cc;
+      box-shadow: 0 0 0 2px rgba(0, 34, 204, 0.15);
+    }
+
+    .role-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .auth-alert {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .auth-alert.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .auth-alert.info {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+  </style>
+</head>
+<body class="login-wrapper">
+
+  <!-- Top Banner -->
+  <div class="top-banner">
+    <div class="top-banner-left">
+      <span>
+        <i data-lucide="shield-check" class="icon-sm"></i>
+        <strong>First Trust Savings & Loan S.A.</strong>
+      </span>
+      <span class="cobac-badge">• Portail d'Authentification Sécurisé SSL 256-bit</span>
+    </div>
+    <div class="top-banner-right" id="header-user-info">
+      <a href="index.html" class="btn btn-sm btn-secondary">
+        <i data-lucide="arrow-left" class="icon-xs"></i>
+        <span>Retour au Guichet Client</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Login Container -->
+  <main class="login-container">
+    <div class="login-card">
+      
+      <!-- Card Header -->
+      <div class="login-card-header">
+        <div class="login-brand-mark" aria-label="First Trust Savings & Loan">
+          <svg viewBox="0 0 315 50" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+            <text x="0" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-weight="900" font-size="36" fill="#0022cc" letter-spacing="-0.5">FIRST TRUST</text>
+            <rect x="254" y="9" width="56" height="9" rx="1.5" fill="#00d060" />
+            <rect x="240" y="21" width="56" height="9" rx="1.5" fill="#0022cc" />
+            <rect x="226" y="33" width="56" height="9" rx="1.5" fill="#0022cc" />
+          </svg>
+        </div>
+        <h1>Connexion Collaborateurs</h1>
+        <p>
+          Accès restreint aux services Marketing, Direction & DSI
+        </p>
+      </div>
+
+      <!-- Card Body -->
+      <div class="login-card-body">
+
+        <!-- Notification / Message de redirection -->
+        <div id="login-notification"></div>
+
+        <!-- Quick Demo Role Profiles -->
+        <div>
+          <div>
+            <i data-lucide="zap" class="icon-xs"></i>
+            <span>Comptes de Démonstration (1-clic) :</span>
+          </div>
+
+          <!-- 1. Employé Marketing (Conseiller) -->
+          <div class="demo-role-card" id="demo-card-agent" data-matricule="MKT-7809" data-dest="admin.html">
+            <div class="role-icon-box">
+              <i data-lucide="user-check" class="icon-md"></i>
+            </div>
+            <div>
+              <div>Employé Marketing (Conseiller)</div>
+              <div>Chantal Njoya &bull; <strong>MKT-7809</strong></div>
+            </div>
+            <span class="badge">
+              admin.html
+            </span>
+          </div>
+
+          <!-- 2. Directeur Marketing -->
+          <div class="demo-role-card" id="demo-card-director" data-matricule="DIR-MKT-01" data-dest="adminD.html">
+            <div class="role-icon-box">
+              <i data-lucide="briefcase" class="icon-md"></i>
+            </div>
+            <div>
+              <div>Directeur Marketing</div>
+              <div>Roger Eboumbou &bull; <strong>DIR-MKT-01</strong></div>
+            </div>
+            <span class="badge">
+              adminD.html
+            </span>
+          </div>
+
+          <!-- 3. Employé DSI -->
+          <div class="demo-role-card" id="demo-card-dsi" data-matricule="DSI-2024-08" data-dest="dsi.html">
+            <div class="role-icon-box">
+              <i data-lucide="shield" class="icon-md"></i>
+            </div>
+            <div>
+              <div>Employé Service DSI</div>
+              <div>Christian Talla &bull; <strong>DSI-2024-08</strong></div>
+            </div>
+            <span class="badge">
+              dsi.html
+            </span>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login">
+          <div class="form-group">
+            <label class="form-label" for="login-matricule">
+              <span>Matricule Professionnel FTSL</span>
+              <span>*</span>
+            </label>
+            <div>
+              <i data-lucide="badge-check" class="icon-sm"></i>
+              <input type="text" id="login-matricule" class="form-input" placeholder="Ex: MKT-7809, DIR-MKT-01 ou DSI-2024-08" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">
+              <span>Mot de passe</span>
+              <span>*</span>
+            </label>
+            <div>
+              <i data-lucide="lock" class="icon-sm"></i>
+              <input type="password" id="login-password" class="form-input" value="password123" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="log-in" class="icon-sm"></i>
+            <span>Se connecter à mon espace</span>
+          </button>
+        </form>
+
+        <!-- Access Rights Matrix Info -->
+        <div>
+          <div>
+            <i data-lucide="info" class="icon-xs"></i>
+            <span>Règles de routage automatique des accès :</span>
+          </div>
+          <ul>
+            <li><strong>Employés Marketing</strong> &rarr; Redirection exclusive vers <code>admin.html</code></li>
+            <li><strong>Directeur Marketing</strong> &rarr; Redirection exclusive vers <code>adminD.html</code></li>
+            <li><strong>Employés DSI</strong> &rarr; Redirection exclusive vers <code>dsi.html</code></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Card Footer -->
+      <div class="modal-footer">
+        <span>First Trust Savings & Loan S.A. &bull; Système d'Information Bancaire Sécurisé</span>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>
+
+

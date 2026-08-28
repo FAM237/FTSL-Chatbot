@@ -1,0 +1,288 @@
+========================================================================================
+DOCUMENTATION TECHNIQUE & FONCTIONNELLE DU PROJET FIRST TRUST SAVINGS & LOAN S.A.
+Portail Numérique, Chatbot NLP, Guichet Numérique et Console de Supervision
+========================================================================================
+
+----------------------------------------------------------------------------------------
+SOMMAIRE
+----------------------------------------------------------------------------------------
+1. ARCHITECTURE GÉNÉRALE ET RAPPORT BACKEND ⇄ FRONTEND
+2. LES FICHIERS RACINES (POINT D'ENTRÉE & PAGES HTML)
+3. LE DOSSIER FRONTEND (/src) : LOGIQUE CLIENT, DESIGN ET CLIENT HTTP
+4. LE DOSSIER BACKEND (/backend/app) : FLASK, SQLALCHEMY, NLP & ROUTES
+5. FLUX DE COMMUNICATION PAS-À-PAS D'UN MESSAGE (EXEMPLE CONCRET)
+6. GUIDE DE DÉMARRAGE ET DE TEST RAPIDE
+
+
+========================================================================================
+1. ARCHITECTURE GÉNÉRALE ET RAPPORT BACKEND ⇄ FRONTEND
+========================================================================================
+
+L'application repose sur une architecture Client-Serveur découplée et résiliente,
+communicant exclusivement via une API REST en format JSON :
+
+┌────────────────────────────────────────────────────────────────────────┐
+│                        FRONTEND (Navigateur Web)                       │
+│  HTML5 + CSS3 (Design System FTSL) + JavaScript Vanilla Modulaire      │
+│                                                                        │
+│  [index.html]   [admin.html]   [adminD.html]   [dsi.html]  [login.html]│
+│        │              │              │              │           │      │
+│   chatbot.js       admin.js       adminD.js       dsi.js     login.js  │
+│        └──────────────┴──────────────┼──────────────┴───────────┘      │
+│                                      ▼                                 │
+│                           [src/api.js (Client HTTP)]                   │
+└──────────────────────────────────────┬─────────────────────────────────┘
+                                       │ Requêtes HTTP (GET / POST / PUT)
+                                       │ Format JSON
+                                       ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                        BACKEND (Serveur Python / Flask)                │
+│                                                                        │
+│  [app.py / backend/run.py] -> [backend/app/__init__.py (create_app)]   │
+│                                      │                                 │
+│         ┌────────────────────────────┼────────────────────────────┐    │
+│         ▼                            ▼                            ▼    │
+│  [routes/conversation.py]    [routes/resolution.py]       [routes/auth.py]│
+│         │                            │                            │    │
+│         ▼                            ▼                            │    │
+│  [services/nlp_service.py]   [services/routing_service.py]        │    │
+│  [services/suggest_service.py] [services/faq_service.py]          │    │
+│         └────────────────────────────┼────────────────────────────┘    │
+│                                      ▼                                 │
+│                          [backend/app/models.py]                       │
+│                                (SQLAlchemy)                            │
+└──────────────────────────────────────┬─────────────────────────────────┘
+                                       ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                        BASE DE DONNÉES RELATIONNELLE                   │
+│  PostgreSQL (ftsl_chatbot)  ──[secours automatique]──>  SQLite locale  │
+└────────────────────────────────────────────────────────────────────────┘
+
+RAPPORT ENTRE LE FRONTEND ET LE BACKEND :
+- Le Frontend ne communique JAMAIS directement avec la base de données.
+- Il délègue l'ensemble des opérations de lecture et d'écriture au fichier `src/api.js`.
+- `src/api.js` effectue des requêtes réseau `fetch()` vers les routes `/api/*` du serveur Python.
+- Le Backend Flask valide la requête, exécute le traitement métier (NLP, aiguillage, calculs),
+  enregistre les modifications dans la base de données SQL et renvoie une réponse JSON claire.
+- Si le serveur Backend est temporairement indisponible, `src/api.js` intègre un mécanisme
+  de repli automatique sur un moteur local pour assurer une continuité de service pour l'utilisateur.
+
+
+========================================================================================
+2. LES FICHIERS RACINES (POINT D'ENTRÉE & PAGES HTML)
+========================================================================================
+
+■ app.py (Point d'Entrée Principal) :
+  - Rôle : C'est le serveur maître qui lance l'application sur le port 3000.
+  - Composants :
+    1. Importe `create_app()` depuis le dossier `backend/app`.
+    2. Fournit les routes de distribution statique :
+       - `GET /` : Sert la page d'accueil `index.html`.
+       - `GET /<path:nom_fichier>` : Sert automatiquement les autres pages HTML, les scripts JS et les feuilles CSS.
+  - Fonctionnement : Permet d'exécuter l'ensemble de l'écosystème (Frontend + Backend) avec une seule commande standard : `python app.py`.
+
+■ index.html (Portail Client & Guichet Numérique) :
+  - Rôle : Page publique d'accueil pour les clients et prospects de First Trust.
+  - Composants :
+    1. En-tête institutionnel : Logo, taux d'épargne officiel (3,75% net), liens d'accès aux agences et bouton de connexion.
+    2. Zone conversationnelle du Chatbot (`chat-box`) : Interface de discussion interactive avec l'Assistant Virtuel.
+    3. Formulaire de dépôt de dossier : Permet de soumettre une demande de crédit ou une réclamation en ligne.
+    4. Grille des questions fréquentes : Raccourcis cliquables par thématique (Épargne, Crédit, Transfert, DSI).
+  - Communication : Charge `src/chatbot.css`, `src/style.css`, puis exécute `src/chatbot.js` et `src/api.js`.
+
+■ admin.html (Espace Conseiller Marketing & Relation Clientèle) :
+  - Rôle : Espace de travail opérationnel pour les conseillers de la Direction Marketing.
+  - Composants :
+    1. File d'attente des tickets clients : Liste des demandes de crédit et réclamations avec tri par statut (Nouveau, En cours, Résolu).
+    2. Module de Live Chat : Permet au conseiller de reprendre la main en direct sur une conversation client initiée avec le Chatbot.
+    3. Panneau de traitement : Prise en charge, affectation et clôture de tickets.
+  - Communication : Piloté par `src/admin.js`, authentifié via `src/auth.js`.
+
+■ adminD.html (Tableau de Bord Directeur Marketing) :
+  - Rôle : Console décisionnelle pour la Direction Générale et le Directeur Marketing.
+  - Composants :
+    1. Indicateurs clés de performance (KPI) : Taux de résolution, temps moyen de réponse, volume global.
+    2. Graphiques analytiques : Répartition des demandes par produit bancaire et par agence.
+    3. Journal d'audit et de conformité COBAC.
+  - Communication : Alimenté dynamiquement par `src/adminD.js`.
+
+■ dsi.html (Console Technique DSI & Monétique) :
+  - Rôle : Interface de gestion technique pour l'équipe des Systèmes d'Information et Sécurité.
+  - Composants :
+    1. Suivi des incidents digitaux : Cartes bancaires avalées, blocages de distributeurs, bugs First Trust Online.
+    2. Module de liaison interservice : Permet à la DSI d'envoyer des consignes techniques et résolutions validées à la Direction Marketing.
+  - Communication : Piloté par `src/dsi.js`.
+
+■ login.html (Guichet d'Authentification) :
+  - Rôle : Page de connexion sécurisée des collaborateurs.
+  - Fonctionnement : Redirige intelligemment selon le matricule :
+    - `DIR-MKT-...` -> `adminD.html` (Directeur)
+    - `DSI-...` ou `admin` -> `dsi.html` (DSI)
+    - `MKT-...` -> `admin.html` (Conseiller)
+
+
+========================================================================================
+3. LE DOSSIER FRONTEND (/src) : LOGIQUE CLIENT, DESIGN ET CLIENT HTTP
+========================================================================================
+
+■ src/api.js (La Passerelle Réseau Frontend) :
+  - Rôle : C'est le module central qui regroupe tous les appels HTTP vers le backend Python.
+  - Fonctionnement :
+    - Si le serveur Flask est actif, il appelle `/api/chat`, `/api/sessions`, `/api/demandes`, etc.
+    - Si le serveur est inaccessible ou hors-ligne, il bascule sur le stockage local (`localStorage`)
+      et le moteur de secours (`nlp.js`) pour garantir que l'interface ne soit jamais bloquée.
+  - Méthodes principales :
+    - `API.envoyerMessageChat()`
+    - `API.recupererSessions()`
+    - `API.repondreCommeAgent()`
+    - `API.recupererDemandes()`
+    - `API.mettreAJourStatutDemande()`
+    - `API.connexion()`
+
+■ src/chatbot.js (Contrôleur du Chatbot Client) :
+  - Rôle : Gère l'interactivité complète de la fenêtre de discussion sur `index.html`.
+  - Composants :
+    - Insertion des bulles de messages avec animation (`msg-bubble-client`, `msg-bubble-bot`, `msg-bubble-agent`, `msg-bubble-dsi`).
+    - Animation de saisie (`typing indicator` avec 3 points oscillants).
+    - Affichage dynamique des boutons de suggestion (`chips`).
+    - Mécanisme de rafraîchissement périodique (polling) pour recevoir les messages des conseillers humains en temps réel.
+
+■ src/style.css, src/chatbot.css, src/dashboard.css (Design System) :
+  - `style.css` : Charte graphique globale, palette institutionnelle First Trust (Bleu `#0022cc`, Blanc épuré `#ffffff`, Ardoise `#0f172a`), typographie et conteneurs.
+  - `chatbot.css` : Styles spécifiques à l'interface conversationnelle, bulles asymétriques, avatar pulsant et responsivité multi-écrans (smartphone, tablette, desktop).
+  - `dashboard.css` : Styles des tableaux de bord, cartes statistiques, tables de données et onglets de filtrage.
+
+■ src/auth.js & src/login.js :
+  - `auth.js` : Gère la persistance de l'utilisateur connecté dans le navigateur, vérifie les permissions et fournit la fonction de déconnexion.
+  - `login.js` : Écoute le formulaire de connexion et transmet les identifiants à `API.connexion()`.
+
+■ src/admin.js, src/adminD.js, src/dsi.js :
+  - Contrôlent l'affichage dynamique des données sur chaque tableau de bord respectif (injection HTML, filtres, actions sur les tickets).
+
+
+========================================================================================
+4. LE DOSSIER BACKEND (/backend/app) : FLASK, SQLALCHEMY, NLP & ROUTES
+========================================================================================
+
+■ backend/run.py :
+  - Script de lancement direct pour les développeurs souhaitant démarrer uniquement le backend Flask (`python backend/run.py`).
+
+■ backend/app/config.py :
+  - Rôle : Centralise la configuration du serveur et de la base de données.
+  - Variables clés :
+    - `DATABASE_URL` : URL de connexion PostgreSQL (`postgresql://postgres:1234567890@localhost:5432/ftsl_chatbot`).
+    - `SECRET_KEY` : Clé de chiffrement des sessions.
+    - `SEUIL_CONFIANCE_NLP` : Score minimal (0.35) pour valider une réponse automatique de la FAQ.
+
+■ backend/app/models.py (Schéma des Tables SQL) :
+  - Rôle : Définit les modèles de données relationnels via SQLAlchemy.
+  - Tables principales :
+    1. `Client` : Données des clients (nom, prénom, téléphone, matricule, ville).
+    2. `Agence` : Les 10 agences et guichets physiques First Trust au Cameroun.
+    3. `BaseDeConnaissances` : Questions, réponses, catégories et mots-clés de la FAQ.
+    4. `SessionConversation` : Sessions de discussion avec leur statut (`active`, `en_attente_agent`, `prise_en_charge`).
+    5. `Message` : Messages échangés dans chaque session (avec horodatage et émetteur).
+    6. `Demande` : Tickets de dossiers de crédit ou de réclamation.
+    7. `Interservice` : Échanges et consignes techniques DSI ⇄ Marketing.
+    8. `AuditLog` : Journalisation des événements pour la conformité réglementaire COBAC.
+  - Chaque modèle intègre une méthode `.to_dict()` assurant une sérialisation JSON propre.
+
+■ backend/app/services/ (Logique Métier & NLP) :
+  1. `nlp_service.py` :
+     - Étape 1 : Normalisation du texte (suppression des accents et ponctuation).
+     - Étape 2 : Détection des alertes informatiques/monétiques (mots-clés DSI : carte avalée, mot de passe, bug).
+     - Étape 3 : Détection des demandes de conseiller humain (mots-clés Marketing : parler à un conseiller, négocier prêt).
+     - Étape 4 : Calcul de similarité sémantique pondérée avec la base FAQ.
+  2. `suggest_service.py` :
+     - Génère des boutons de suggestions rapides selon la thématique (Épargne, Crédits, Transferts, Services Digitaux).
+  3. `routing_service.py` :
+     - Aiguille automatiquement les conversations vers la file d'attente Marketing ou crée un ticket d'incident DSI.
+  4. `faq_service.py` :
+     - Permet d'interroger, d'enrichir et de comptabiliser l'utilisation des questions de la base de connaissances.
+
+■ backend/app/routes/ (Contrôleurs API REST) :
+  1. `conversation.py` :
+     - `POST /api/chat` : Analyse le message du client, enregistre l'historique et renvoie la réponse de l'Assistant.
+     - `GET /api/sessions` : Liste les sessions de discussion en cours.
+     - `GET /api/sessions/<id>/messages` : Récupère l'historique des messages d'une session.
+     - `POST /api/sessions/<id>/repondre` : Permet à un conseiller humain de répondre directement dans le chat.
+  2. `resolution.py` :
+     - `GET/POST /api/demandes` : Création et consultation des tickets clients.
+     - `PUT /api/demandes/<id>/statut` : Mise à jour de l'état d'un ticket (Nouveau -> En cours -> Résolu).
+     - `GET /api/agences` : Liste des agences et horaires.
+     - `GET /api/faq` : Liste des questions FAQ.
+     - `GET/POST /api/interservice` : Gestion des liaisons techniques DSI ⇄ Marketing.
+  3. `auth.py` :
+     - `POST /api/auth/login` : Authentifie les agents et renvoie le rôle ainsi que la page de redirection adaptée.
+     - `GET/POST /api/audit-logs` : Consultation et écriture dans le journal d'audit de sécurité.
+
+■ backend/app/__init__.py (Application Factory) :
+  - Assemble l'application Flask, configure CORS, initialise SQLAlchemy (avec basculement automatique sur SQLite si PostgreSQL n'est pas actif), enregistre les Blueprints et peuple automatiquement la base de données au premier démarrage (`initialiser_donnees_premiere_fois`).
+
+
+========================================================================================
+5. FLUX DE COMMUNICATION PAS-À-PAS D'UN MESSAGE (EXEMPLE CONCRET)
+========================================================================================
+
+Exemple : Un client pose la question suivante dans le Chatbot :
+« Quels sont les taux de rémunération de l'épargne ? »
+
+1. SAISIE FRONTEND :
+   - Le client saisit son message dans l'interface `index.html`.
+   - `src/chatbot.js` intercepte l'envoi, affiche instantanément la bulle bleue du client et active l'indicateur de saisie animé (`typing indicator`).
+
+2. APPEL RÉSEAU :
+   - `src/chatbot.js` appelle `API.envoyerMessageChat()` situé dans `src/api.js`.
+   - `src/api.js` émet une requête HTTP POST JSON vers `http://localhost:3000/api/chat`.
+
+3. TRAITEMENT BACKEND FLASK :
+   - Le serveur Flask reçoit la requête dans `backend/app/routes/conversation.py`.
+   - Le message du client est inséré dans la table `messages` de la base SQL via `models.py`.
+   - La fonction appelle `NLPService.analyser_message()` dans `backend/app/services/nlp_service.py`.
+
+4. ANALYSE SÉMANTIQUE NLP :
+   - Le texte est nettoyé (`normaliser_texte`) : "quels sont les taux de remuneration de l epargne".
+   - Le moteur compare la question avec la base de connaissances FAQ.
+   - Correspondance trouvée sur la FAQ "Épargne & Placements" avec un score de confiance élevé (0.95).
+   - Réponse extraite : « Chez First Trust, votre livret d’épargne est rémunéré à un taux attractif de 3,75% net par an... ».
+   - Des suggestions contextuelles sont sélectionnées via `suggest_service.py` (Dépôts à terme, Collecte journalière).
+
+5. SAUVEGARDE ET RÉPONSE :
+   - Le message du Bot est enregistré dans la table `messages`.
+   - La route Flask renvoie une réponse HTTP 200 avec le payload JSON :
+     {
+       "status": "success",
+       "reponse": "Chez First Trust, votre livret d’épargne...",
+       "emetteur": "bot",
+       "nomEmetteur": "Assistant Virtuel FTSL",
+       "intention": "ConsulterFAQ_Épargne & Placements",
+       "confiance": 0.95,
+       "suggestions": ["Quels sont les taux des DAT ?", "Comment fonctionne la collecte ?"]
+     }
+
+6. RENDU GRAPHIQUE FRONTEND :
+   - `src/api.js` reçoit le JSON et le retourne à `src/chatbot.js`.
+   - `src/chatbot.js` supprime l'indicateur de saisie, affiche la bulle blanche de l'Assistant et génère les boutons cliquables de suggestion au bas du chat.
+
+
+========================================================================================
+6. GUIDE DE DÉMARRAGE ET DE TEST RAPIDE
+========================================================================================
+
+1. Installation des dépendances Python :
+   pip install -r backend/requirements.txt
+
+2. Lancement du serveur unifié :
+   python app.py
+
+3. Accès aux différentes interfaces dans votre navigateur :
+   - Portail Client & Chatbot : http://localhost:3000/
+   - Espace Conseiller Marketing : http://localhost:3000/admin.html
+   - Tableau de Bord Directeur : http://localhost:3000/adminD.html
+   - Console DSI & Monétique : http://localhost:3000/dsi.html
+   - Page de Connexion : http://localhost:3000/login.html
+  - Test de santé API REST : http://localhost:5000/api/health
+
+========================================================================================
+FIN DU DOCUMENT TECHNIQUE - FIRST TRUST SAVINGS & LOAN S.A.
+========================================================================================

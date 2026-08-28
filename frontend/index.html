@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First Trust Savings & Loan S.A. - Espace Service Client & Chatbot</title>
+  <link rel="icon" type="image" href="logo-2.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <!-- Icônes Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- 1. Institutional Top Banner -->
+  <div class="top-banner">
+    <div class="top-banner-left">
+      <span class="admin-banner-brand" style="display: inline-flex; align-items: center; gap: 6px;">
+        <i data-lucide="landmark" class="icon-sm" style="color: #93c5fd;"></i>
+        <strong>First Trust Savings & Loan S.A.</strong>
+      </span>
+      <span class="cobac-badge">• Agrément COBAC / Établissement de Microfinance 2ème Catégorie</span>
+      <span style="margin-left: 8px; font-size: 11px; color: #cbd5e1;">
+        Site officiel : <a href="https://www.firsttrust.online/" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: underline;">www.firsttrust.online</a>
+      </span>
+    </div>
+    <div class="top-banner-right" id="header-user-info">
+      <!-- Injected dynamically by auth.js -->
+    </div>
+  </div>
+
+  <!-- 2. Main Header for Client Portal -->
+  <header class="main-header">
+    <div class="header-container">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" title="First Trust Savings & Loan">
+        <img src="logo-2.png" alt="FIRST TRUST" class="brand-logo-img" onerror="this.onerror=null; this.src='frontend/assets/logo.svg';" />
+      </a>
+
+      <!-- Navigation for Staff & Client Portals -->
+      <nav class="nav-tabs" id="main-nav-tabs">
+        <a href="index.html" class="tab-btn active">
+          <i data-lucide="message-square" class="icon-sm"></i>
+          <span>Guichet Service Client (Actif)</span>
+        </a>
+      </nav>
+
+      <!-- Customer Action Indicator -->
+      <div class="header-actions">
+        <span class="badge" style="background: #dcfce7; color: #166534; padding: 6px 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block;"></span>
+          <span>Assistant en ligne 24/7</span>
+        </span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 3. Client Exclusive Content -->
+  <main class="main-content">
+    <div class="client-layout">
+      
+      <!-- Left Column: Fast Ticket & Human Handover & Agency Locator -->
+      <div>
+        
+        <!-- Guichet Numérique (Ticket Web) -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="file-text" class="icon-md" style="color: var(--primary);"></i>
+              <span>Guichet Numérique & Réclamations</span>
+            </div>
+          </div>
+          <p style="font-size: 12px; color: var(--slate-600); margin-bottom: 14px;">
+            Posez vos questions au Chatbot interactif à droite, ou soumettez une demande officielle traitée sous 24h par nos conseillers clientèle.
+          </p>
+
+          <form id="form-client-ticket">
+            <div class="form-group">
+              <label class="form-label">Nom complet</label>
+              <input type="text" id="ticket-client-nom" class="form-input" placeholder="Ex: Fadimatou Abdou" value="" required>
+            </div>
+            <div class="grid-2" style="margin-bottom: 12px; gap: 10px;">
+              <div>
+                <label class="form-label">Téléphone</label>
+                <input type="tel" id="ticket-client-tel" class="form-input" placeholder="+237 6XX XX XX XX" value="" required>
+              </div>
+              <div>
+                <label class="form-label">Email</label>
+                <input type="email" id="ticket-client-email" class="form-input" placeholder="client@email.com" value="">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Service concerné</label>
+              <select id="ticket-service" class="form-select">
+                <option value="Épargne & Placements">Épargne & Placements (Livret 3,75%, DAT, Bons de Caisse)</option>
+                <option value="Crédits & Financements">Crédits & Prêts (Scolaire, Consommation, PME, Campagne Agricole)</option>
+                <option value="Collecte Journalière">Collecte Journalière d'Épargne de Proximité</option>
+                <option value="Transferts d'argent">Transfert International (Western Union, Ria, MoneyGram, OM/MoMo)</option>
+                <option value="Services Digitaux">First Trust Online & Application Mobile</option>
+                <option value="Réclamation Commerciale">Réclamation Commerciale ou Demande de RDV</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Objet de la demande</label>
+              <input type="text" id="ticket-objet" class="form-input" placeholder="Ex: Renseignement ouverture compte ou simulation crédit" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Description détaillée</label>
+              <textarea id="ticket-description" class="form-textarea" rows="3" placeholder="Précisez votre demande, montant souhaité ou informations utiles..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Niveau d'urgence</label>
+              <select id="ticket-priorite" class="form-select">
+                <option value="Normale">Priorité Normale</option>
+                <option value="Moyenne">Priorité Moyenne</option>
+                <option value="Haute">Priorité Haute (Blocage application, Urgence crédit)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              <i data-lucide="send" class="icon-sm"></i>
+              <span>Déposer la Demande / Réclamation</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Human Agent Takeover Request -->
+        <div class="card" style="margin-bottom: 20px; border-left: 4px solid var(--accent-dark);">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="user-check" class="icon-md" style="color: var(--accent-dark);"></i>
+              <span>Assistance Humaine Personnalisée</span>
+            </div>
+          </div>
+          <p style="font-size: 12px; color: var(--slate-600); margin-bottom: 12px;">
+            Vous souhaitez échanger directement avec un conseiller clientèle du Service Marketing ?
+          </p>
+          <button type="button" id="btn-request-human" class="btn btn-secondary" style="width: 100%; justify-content: center; font-weight: 700;">
+            <i data-lucide="phone-forwarded" class="icon-sm"></i>
+            <span>Demander un Conseiller Clientèle en Direct</span>
+          </button>
+        </div>
+
+        <!-- Agency & Counter Locator -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="map-pin" class="icon-md" style="color: var(--primary);"></i>
+                <span>Agences & Guichets First Trust</span>
+              </div>
+              <select id="client-filter-city" class="form-select" style="width: auto; padding: 4px 8px; font-size: 11px;">
+                <option value="all">Toutes les villes</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-container" style="max-height: 250px; overflow-y: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Agence</th>
+                  <th>Ville</th>
+                  <th>Adresse & Quartier</th>
+                  <th>Guichet & Services</th>
+                  <th>Téléphone</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="client-agencies-tbody">
+                <!-- Injected dynamically by chatbot.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Interactive Chatbot & Structured FAQ Suggestions -->
+      <div>
+        
+        <!-- Live Chat Container -->
+        <div class="chat-box">
+          <div class="chat-header">
+            <div class="chat-header-avatar">
+              <i data-lucide="bot" class="icon-md" style="color: var(--primary);"></i>
+              <span class="pulse-dot"></span>
+            </div>
+            <div class="chat-header-info">
+              <h3>
+                <span>Assistant Virtuel First Trust</span>
+                <span class="badge" style="background: rgba(255,255,255,0.22); color: #ffffff; font-size: 9.5px; padding: 1px 6px;">NLP & Assistance Bancaire</span>
+              </h3>
+              <p>
+                <i data-lucide="shield-check" class="icon-xs" style="color: #6ee7b7;"></i>
+                <span>En ligne &bull; Données certifiées COBAC & MINFI</span>
+              </p>
+            </div>
+            <div class="chat-header-actions">
+              <button type="button" class="chat-header-btn" id="btn-reset-client-chat" title="Effacer l'historique de la session et recommencer">
+                <i data-lucide="rotate-ccw" class="icon-xs"></i>
+                <span>Réinitialiser</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mini Identification Client (Nom complet & Téléphone) -->
+          <div class="chat-client-id-bar" id="chat-client-id-bar">
+            <div class="client-id-badge">
+              <i data-lucide="user" class="icon-xs" style="color: var(--primary);"></i>
+              <span class="client-id-title">Identification Client :</span>
+            </div>
+            <div class="client-id-inputs-wrapper">
+              <div class="client-id-field">
+                <i data-lucide="user-check" class="icon-xs client-id-icon"></i>
+                <input type="text" id="chat-client-nom" class="client-id-input" placeholder="Nom entier (ex: Fadimatou Abdou)" value="" title="Votre nom complet" required>
+              </div>
+              <div class="client-id-field">
+                <i data-lucide="phone" class="icon-xs client-id-icon"></i>
+                <input type="tel" id="chat-client-tel" class="client-id-input" placeholder="N° Téléphone (ex: +237 699 12 34 56)" value="+237 699 12 34 56" title="Votre numéro de téléphone" required>
+              </div>
+              <button type="button" id="btn-save-client-id" class="btn-save-client-id" title="Enregistrer mon identité">
+                <i data-lucide="check" class="icon-xs"></i>
+                <span id="btn-save-client-id-text">Enregistrer</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="client-chat-messages">
+            <!-- Messages injected dynamically by chatbot.js -->
+          </div>
+
+          <div class="chat-input-area">
+            <div style="margin-bottom: 6px; font-size: 11px; color: var(--slate-600); font-weight: 700; display: flex; align-items: center; justify-content: space-between;">
+              <span style="display: inline-flex; align-items: center; gap: 4px;">
+                <i data-lucide="sparkles" class="icon-xs" style="color: var(--accent-dark);"></i>
+                <span>Suggestions rapides (cliquez pour demander) :</span>
+              </span>
+              <span style="font-size: 10px; color: var(--slate-400);">Réponse instantanée</span>
+            </div>
+            <div class="suggestions-chips" id="chat-suggestions-chips">
+              <!-- Dynamic Chips injected by chatbot.js -->
+            </div>
+            <form class="chat-form" id="client-chat-form">
+              <div class="chat-input-wrapper">
+                <i data-lucide="message-square" class="icon-sm chat-input-icon"></i>
+                <input type="text" id="client-chat-input" class="chat-input" placeholder="Posez une question sur vos comptes d'épargne, crédits, transferts, agences..." autocomplete="off" required>
+              </div>
+              <button type="submit" class="chat-submit-btn">
+                <i data-lucide="send" class="icon-sm"></i>
+                <span>Envoyer</span>
+              </button>
+            </form>
+            <div class="chat-input-helper">
+              <span>Appuyez sur <kbd style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:3px; padding:1px 4px; font-size:10px;">Entrée ↵</kbd> pour envoyer</span>
+              <span>Session sécurisée : <strong id="chat-session-badge" style="color:var(--primary);">SES-901</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categorized Knowledge Suggestions -->
+        <div class="client-questions-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <h4 style="font-size: 13px; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 6px;">
+              <i data-lucide="help-circle" class="icon-sm" style="color: var(--primary);"></i>
+              <span>Questions fréquentes à poser au Bot (First Trust Savings & Loan)</span>
+            </h4>
+            <span style="font-size: 11px; color: var(--slate-500);">Cliquez pour envoyer</span>
+          </div>
+
+          <div class="questions-category-nav" id="questions-category-nav">
+            <!-- Categories injected by chatbot.js -->
+          </div>
+
+          <div class="questions-grid" id="client-questions-grid">
+            <!-- Question chips injected by chatbot.js -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 4. Footer -->
+  <footer class="main-footer">
+    <p>
+      <strong>First Trust Savings & Loan S.A.</strong> &bull; Établissement de Microfinance de 2ème Catégorie agréé par le MINFI et la COBAC.
+      Siège Social : Boulevard de la Liberté, Akwa - BP 1530 Douala, Cameroun.
+    </p>
+    <p style="margin-top: 4px; font-size: 11px; color: var(--slate-400);">
+      Portail Client &bull; <a href="https://www.firsttrust.online/" target="_blank" style="color: var(--primary); text-decoration: underline;">Site officiel First Trust</a> &bull; Espace Collaborateurs : <a href="admin.html" style="color: var(--primary);">Conseillers Marketing</a> | <a href="adminD.html" style="color: var(--primary-dark);">Direction Marketing</a> | <a href="dsi.html" style="color: var(--purple-700);">Service DSI</a>
+    </p>
+  </footer>
+
+  <script type="module" src="js/chatbot.js"></script>
+</body>
+</html>

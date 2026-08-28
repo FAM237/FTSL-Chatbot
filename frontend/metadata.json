@@ -1,0 +1,8 @@
+{
+  "name": "First Trust Savings & Loan Portal",
+  "description": "Portail bancaire, espace marketing, DSI et chatbot intelligent pour First Trust Savings & Loan S.A. avec intégration PostgreSQL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

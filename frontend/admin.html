@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First Trust Savings & Loan S.A. - Espace Marketing & Conseillers</title>
+  <link rel="icon" type="image" href="logo-2.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <!-- Icônes Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- 1. Top Institutional Banner -->
+  <div class="top-banner">
+    <div class="top-banner-left">
+      <span class="admin-banner-brand">
+        <i data-lucide="headphones" class="icon-sm admin-banner-icon" style="color: #93c5fd;"></i>
+        <strong>First Trust Savings & Loan S.A.</strong>
+      </span>
+      <span class="cobac-badge">• Espace Conseillers & Live Chat Relation Clientèle</span>
+    </div>
+    <div class="top-banner-right" id="header-user-info">
+      <!-- Injected dynamically by auth.js -->
+    </div>
+  </div>
+
+  <!-- 2. Main Navigation Bar -->
+  <header class="main-header">
+    <div class="header-container">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" title="First Trust Savings & Loan">
+        <img src="logo-2.png" alt="FIRST TRUST" class="brand-logo-img" onerror="this.onerror=null; this.src='frontend/assets/logo.svg';" />
+      </a>
+
+      <!-- Navigation Tabs (Populated dynamically by auth.js based on role) -->
+      <nav class="nav-tabs" id="main-nav-tabs">
+        <a href="index.html" class="tab-btn">
+          <i data-lucide="message-square" class="icon-sm"></i>
+          <span>Guichet Service Client</span>
+        </a>
+        <a href="admin.html" class="tab-btn active">
+          <i data-lucide="headphones" class="icon-sm"></i>
+          <span>Espace Conseillers (Live Chat) (Actif)</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- <button type="button" class="btn-copilot" id="btn-toggle-copilot">
+          <i data-lucide="bot" class="icon-sm"></i>
+          <span>Co-pilot Commercial</span>
+        </button> -->
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 3. Main Administration & Marketing Content -->
+  <main class="main-content">
+    
+    <!-- Top Stat Metric Cards -->
+    <div class="grid-3 admin-stats">
+      <div class="card admin-stat-card admin-stat-card-primary">
+        <div class="admin-stat-label">Total Sessions Clients</div>
+        <div class="admin-stat-value admin-stat-value-primary" id="stat-total-sessions">--</div>
+        <div class="admin-stat-help">Échanges web & mobiles actifs</div>
+      </div>
+
+      <div class="card admin-stat-card admin-stat-card-warning">
+        <div class="admin-stat-label">Demandes & Réclamations</div>
+        <div class="admin-stat-value admin-stat-value-warning" id="stat-total-tickets">--</div>
+        <div class="admin-stat-help">Dossiers et réclamations clients</div>
+      </div>
+
+      <div class="card admin-stat-card admin-stat-card-success">
+        <div class="admin-stat-label">Dossiers Clôturés / Résolus</div>
+        <div class="admin-stat-value admin-stat-value-success" id="stat-resolved-tickets">--</div>
+        <div class="admin-stat-help">Traités avec satisfaction client</div>
+      </div>
+    </div>
+
+    <div class="grid-2 admin-stream-grid">
+      
+      <div class="card admin-column-card">
+        <div class="card-header">
+          <div class="card-title">
+            <i data-lucide="headphones" class="icon-md admin-primary-icon"></i>
+            <span>Sessions Clients en Direct</span>
+          </div>
+          <span class="badge admin-waiting-badge" id="mkt-waiting-count">0 en attente</span>
+        </div>
+        <div class="sessions-list admin-sessions-list" id="mkt-sessions-list">
+          <!-- Injected by admin.js -->
+        </div>
+      </div>
+
+      <div class="card admin-column-card admin-chat-card">
+        <div class="chat-header admin-chat-header">
+          <div class="admin-chat-header-group">
+            <div class="chat-header-avatar admin-chat-avatar">
+              <i data-lucide="headset" class="icon-md admin-chat-avatar-icon"></i>
+              <span class="pulse-dot"></span>
+            </div>
+            <div>
+              <h3 id="mkt-active-session-title" class="admin-session-title">
+                Prise en Main & Échanges Conseiller
+              </h3>
+              <p class="admin-session-subtitle" id="mkt-active-session-subtitle">
+                Répondez en direct au client pour orienter ses projets d'épargne ou crédits
+              </p>
+            </div>
+          </div>
+          <div class="admin-channel-group">
+            <span class="badge admin-channel-badge">
+              <i data-lucide="shield-check" class="icon-xs"></i> Canal Direct
+            </span>
+          </div>
+        </div>
+
+        <div class="chat-messages admin-chat-stream" id="mkt-chat-stream">
+          <!-- Injected by admin.js -->
+        </div>
+
+        <div class="chat-input-area admin-chat-input">
+          <!-- Quick Canned Replies for Agent -->
+          <div class="admin-canned-label">
+            <i data-lucide="zap" class="icon-xs admin-canned-icon"></i>
+            <span>Réponses rapides conseiller :</span>
+          </div>
+          <div class="agent-canned-replies" id="mkt-canned-replies">
+            <button type="button" class="canned-btn" data-text="Bonjour ! Je suis à votre écoute pour vous accompagner sur votre projet. En quoi puis-je vous aider ?">Prise en main</button>
+            <button type="button" class="canned-btn" data-text="Pour constituer votre dossier de crédit First Trust : 3 derniers bulletins de paie, CNI et plan de localisation.">Pièces Crédit</button>
+            <button type="button" class="canned-btn" data-text="Notre compte d'épargne sur livret est rémunéré à 3,75% net l'an, avec ouverture dès 25 000 FCFA.">Taux Épargne</button>
+            <button type="button" class="canned-btn" data-text="Nos agences sont ouvertes du lundi au vendredi de 07h30 à 17h00 et le samedi de 08h30 à 13h00.">Horaires Agences</button>
+            <button type="button" class="canned-btn" data-text="Le support DSI a résolu votre accès à First Trust Online. Vous pouvez vous reconnecter !">Validation DSI</button>
+          </div>
+
+          <form id="form-mkt-live-chat" class="chat-form">
+            <div class="chat-input-wrapper">
+              <i data-lucide="message-circle" class="icon-sm chat-input-icon"></i>
+              <input type="text" id="mkt-live-chat-input" class="chat-input" placeholder="Rédiger une réponse client au nom du Service Clientèle..." autocomplete="off" required>
+            </div>
+            <button type="submit" class="chat-submit-btn admin-send-button">
+              <i data-lucide="send" class="icon-sm"></i>
+              <span>Envoyer</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DSI ⇄ MKT Collaboration & Client Return Panel -->
+    <div class="card admin-interservice-card">
+      <div class="card-header">
+        <div class="card-title admin-card-title">
+          <div class="admin-card-title-group">
+            <i data-lucide="arrow-left-right" class="icon-md admin-purple-icon"></i>
+            <span>Canal de Liaison Technique DSI & Retours Clients</span>
+          </div>
+          <span class="badge admin-purple-badge">Coordination Inter-Services</span>
+        </div>
+      </div>
+      <p class="admin-description">
+        Retrouvez ici les diagnostics techniques et validations transmises par le <strong>Service DSI</strong> pour les incidents digitaux (First Trust Online, déblocages, virements). Cliquez sur <strong>« Transmettre la solution au Client »</strong> pour formuler le retour directement dans le chat du client.
+      </p>
+
+      <div id="mkt-interservice-list">
+        <!-- Injected by admin.js -->
+      </div>
+    </div>
+
+    <!-- Tickets Management Table -->
+    <div class="card admin-tickets-card">
+      <div class="card-header">
+        <div class="card-title admin-card-title">
+          <div class="admin-card-title-group">
+            <i data-lucide="clipboard-list" class="icon-md admin-primary-icon"></i>
+            <span>Gestion des Réclamations & Demandes Commerciales</span>
+          </div>
+          <div class="admin-actions">
+            <select id="admin-filter-status" class="form-select admin-filter" aria-label="Filtrer par statut">
+              <option value="all">Tous les statuts</option>
+              <option value="Nouveau">Nouveau</option>
+              <option value="En cours">En cours</option>
+              <option value="Transféré DSI">Transféré DSI</option>
+              <option value="Résolu">Résolu</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" id="btn-export-csv">
+              <i data-lucide="download" class="icon-xs"></i>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Réf Ticket</th>
+              <th>Client</th>
+              <th>Service</th>
+              <th>Objet</th>
+              <th>Statut</th>
+              <th>Date Dépôt</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="mkt-tickets-tbody">
+            <!-- Injected by admin.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 4. Drawer Co-pilot AI Assistant -->
+  <div class="copilot-drawer" id="copilot-drawer">
+    <div class="copilot-header">
+      <div class="copilot-title">
+        <i data-lucide="bot" class="icon-md admin-copilot-icon"></i>
+        <span>Co-pilot Commercial First Trust</span>
+      </div>
+      <button type="button" class="copilot-close" id="btn-close-copilot" title="Fermer le co-pilot" aria-label="Fermer le co-pilot">
+        <i data-lucide="x" class="icon-sm"></i>
+      </button>
+    </div>
+    <div class="copilot-body">
+      <p class="admin-copilot-description">
+        Assistant d'aide à la décision pour le traitement des dossiers de crédit et la conformité bancaire COBAC.
+      </p>
+      
+      <div class="admin-recommendation">
+        <strong class="admin-recommendation-title">
+          <i data-lucide="sparkles" class="icon-xs"></i>
+          <span>Recommandation Épargne & Crédits</span>
+        </strong>
+        <p class="admin-recommendation-text">
+          Pour un crédit d'équipement supérieur à 2 000 000 FCFA, vérifiez l'historique d'épargne des 3 derniers mois et sollicitez une caution solidaire ou un nantissement.
+        </p>
+      </div>
+
+      <div class="admin-protocol">
+        <strong class="admin-protocol-title">
+          <i data-lucide="shield" class="icon-xs"></i>
+          <span>Protocole Support First Trust Online (DSI)</span>
+        </strong>
+        <p class="admin-protocol-text">
+          En cas d'identifiant bloqué, confirmez avec la DSI la réinitialisation avant d'inviter le client à se reconnecter avec son mot de passe temporaire.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Footer -->
+  <footer class="main-footer">
+    <p>
+      <strong>First Trust Savings & Loan S.A.</strong> &bull; Espace Direction & Marketing &bull; BP 1530 Douala, Cameroun.
+    </p>
+    <p class="admin-footer-meta">
+      Accès : <a href="index.html" class="admin-footer-link">Guichet Client</a> | <a href="adminD.html" class="admin-footer-link">Direction Marketing</a> | <a href="dsi.html" class="admin-footer-dsi-link">Service DSI</a>
+    </p>
+  </footer>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
